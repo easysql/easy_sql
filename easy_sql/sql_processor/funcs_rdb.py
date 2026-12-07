@@ -11,9 +11,15 @@ if typing.TYPE_CHECKING:
 from ..logger import logger
 from .backend.rdb import RdbBackend
 from .common import is_int_type
-from .funcs_common import AlertFunc, AnalyticsFuncs, ColumnFuncs, IOFuncs
+from .funcs_common import (
+    AlertFunc,
+    AnalyticsFuncs,
+    ColumnFuncs,
+    IOFuncs,
+    TableFuncs,
+    TestFuncs,
+)
 from .funcs_common import PartitionFuncs as PartitionFuncsBase
-from .funcs_common import TableFuncs, TestFuncs
 
 __all__ = [
     "PartitionFuncs",
