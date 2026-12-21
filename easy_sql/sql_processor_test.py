@@ -393,9 +393,7 @@ class FuncRunnerTest(unittest.TestCase):
                 20210101,
             )],
             ["id", "fk", "pt"],
-        ).write.mode("overwrite").partitionBy(
-            "pt"
-        ).saveAsTable("data_table1")
+        ).write.mode("overwrite").partitionBy("pt").saveAsTable("data_table1")
         # failure case1: 被检测表是空的
         processor = SqlProcessor(
             spark, "-- target=check.ensure_dwd_partition_exists(${__step__}, empty_table, 20210101)", [], {}
@@ -479,9 +477,7 @@ class FuncRunnerTest(unittest.TestCase):
                 20210101,
             )],
             ["id", "pt"],
-        ).write.mode("overwrite").partitionBy(
-            "pt"
-        ).saveAsTable("data_table")
+        ).write.mode("overwrite").partitionBy("pt").saveAsTable("data_table")
         # failure case1: 被检测表是空的
         processor = SqlProcessor(
             spark,
